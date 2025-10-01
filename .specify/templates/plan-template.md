@@ -18,7 +18,7 @@
    → Update Progress Tracking: Initial Constitution Check
 5. Execute Phase 0 → research.md
    → If NEEDS CLARIFICATION remain: ERROR "Resolve unknowns"
-6. Execute Phase 1 → contracts, data-model.md, quickstart.md, agent-specific template file (e.g., `CLAUDE.md` for Claude Code, `.github/copilot-instructions.md` for GitHub Copilot, `GEMINI.md` for Gemini CLI, `QWEN.md` for Qwen Code or `AGENTS.md` for opencode).
+6. Execute Phase 1 → contracts, data-model.md, quickstart.md, agent-specific template file (e.g., `AGENTS.md` for general AI agents, `.github/copilot-instructions.md` for GitHub Copilot, or platform-specific guidance files).
 7. Re-evaluate Constitution Check section
    → If new violations: Refactor design, return to Phase 1
    → Update Progress Tracking: Post-Design Constitution Check
@@ -47,7 +47,28 @@
 ## Constitution Check
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+### Progressive Enhancement Compliance
+- [ ] Core functionality works without JavaScript
+- [ ] HTML/CSS provides complete foundation
+- [ ] JavaScript only enhances interactivity
+
+### Accessibility Standards
+- [ ] Semantic HTML with proper ARIA attributes
+- [ ] Keyboard navigation fully functional
+- [ ] WCAG 2.1 AA compliance verified
+- [ ] Screen reader compatibility tested
+
+### Performance Budgets
+- [ ] JavaScript bundle <100KB
+- [ ] CSS bundle <50KB
+- [ ] First paint <2 seconds
+- [ ] No layout shift >0.1
+
+### Code Organization
+- [ ] Single responsibility per file/module
+- [ ] Pure functions preferred
+- [ ] Clear side-effect boundaries
+- [ ] Minimal dependencies
 
 ## Project Structure
 
@@ -216,4 +237,4 @@ directories captured above]
 - [ ] Complexity deviations documented
 
 ---
-*Based on Constitution v2.1.1 - See `/memory/constitution.md`*
+*Based on Constitution v1.0.0 - See `/memory/constitution.md`*

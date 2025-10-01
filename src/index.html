@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder - One-Page Resume</title>
+
+    <!-- CSS imports -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/print.css">
+</head>
+
+<body>
+    <!-- Header: Control Panel -->
+    <header role="banner" class="control-panel">
+        <h1>Resume Builder</h1>
+        <nav role="navigation" class="tabs" aria-label="Control panel tabs">
+            <button role="tab" aria-selected="true" aria-controls="tab-layout" id="tab-btn-layout">
+                Layout &amp; Areas
+            </button>
+            <button role="tab" aria-selected="false" aria-controls="tab-typography" id="tab-btn-typography">
+                Typography &amp; Colors
+            </button>
+            <button role="tab" aria-selected="false" aria-controls="tab-sections" id="tab-btn-sections">
+                Sections
+            </button>
+            <button role="tab" aria-selected="false" aria-controls="tab-photo" id="tab-btn-photo">
+                Photo
+            </button>
+            <button role="tab" aria-selected="false" aria-controls="tab-export" id="tab-btn-export">
+                Print &amp; Export
+            </button>
+        </nav>
+
+        <!-- Tab Panels -->
+        <div class="tab-panels">
+            <!-- Layout & Areas Tab -->
+            <section role="tabpanel" id="tab-layout" aria-labelledby="tab-btn-layout" class="tab-panel active">
+                <h2>Layout &amp; Areas</h2>
+                <div class="control-group">
+                    <label for="side-placement">Side Placement:</label>
+                    <select id="side-placement" name="side-placement">
+                        <option value="left">Left</option>
+                        <option value="right" selected>Right</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="main-width">Main Area Width: <span id="main-width-value">70</span>%</label>
+                    <input type="range" id="main-width" name="main-width" min="60" max="80" step="1" value="70"
+                        aria-valuemin="60" aria-valuemax="80" aria-valuenow="70">
+                </div>
+                <div class="control-group">
+                    <label for="side-width">Side Area Width: <span id="side-width-value">30</span>%</label>
+                    <input type="range" id="side-width" name="side-width" min="20" max="40" step="1" value="30"
+                        aria-valuemin="20" aria-valuemax="40" aria-valuenow="30">
+                </div>
+                <div class="control-group">
+                    <label for="separator-style">Separator Style:</label>
+                    <select id="separator-style" name="separator-style">
+                        <option value="solid" selected>Solid</option>
+                        <option value="dashed">Dashed</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="separator-color">Separator Color:</label>
+                    <input type="color" id="separator-color" name="separator-color" value="#cccccc">
+                </div>
+            </section>
+
+            <!-- Typography & Colors Tab -->
+            <section role="tabpanel" id="tab-typography" aria-labelledby="tab-btn-typography" class="tab-panel" hidden>
+                <h2>Typography &amp; Colors</h2>
+                <div class="control-group">
+                    <label for="font-family">Font Family:</label>
+                    <select id="font-family" name="font-family">
+                        <option value="Arial, sans-serif" selected>Arial</option>
+                        <option value="Georgia, serif">Georgia</option>
+                        <option value="'Times New Roman', serif">Times New Roman</option>
+                        <option value="'Courier New', monospace">Courier New</option>
+                        <option value="Verdana, sans-serif">Verdana</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="title-size">Title Size: <span id="title-size-value">24</span>px</label>
+                    <input type="range" id="title-size" name="title-size" min="10" max="48" step="1" value="24"
+                        aria-valuemin="10" aria-valuemax="48" aria-valuenow="24">
+                </div>
+                <div class="control-group">
+                    <label for="body-size">Body Size: <span id="body-size-value">14</span>px</label>
+                    <input type="range" id="body-size" name="body-size" min="8" max="32" step="1" value="14"
+                        aria-valuemin="8" aria-valuemax="32" aria-valuenow="14">
+                </div>
+                <div class="control-group">
+                    <label for="text-main">Text Color (Main):</label>
+                    <input type="color" id="text-main" name="text-main" value="#333333">
+                </div>
+                <div class="control-group">
+                    <label for="text-headings">Text Color (Headings):</label>
+                    <input type="color" id="text-headings" name="text-headings" value="#000000">
+                </div>
+                <div class="control-group">
+                    <label for="text-side">Text Color (Side):</label>
+                    <input type="color" id="text-side" name="text-side" value="#555555">
+                </div>
+                <div class="control-group">
+                    <label for="background-main">Background (Main):</label>
+                    <input type="color" id="background-main" name="background-main" value="#ffffff">
+                </div>
+                <div class="control-group">
+                    <label for="background-side">Background (Side):</label>
+                    <input type="color" id="background-side" name="background-side" value="#f5f5f5">
+                </div>
+            </section>
+
+            <!-- Sections Tab -->
+            <section role="tabpanel" id="tab-sections" aria-labelledby="tab-btn-sections" class="tab-panel" hidden>
+                <h2>Sections</h2>
+                <p>Manage resume sections (add, remove, reorder)</p>
+                <div id="sections-manager">
+                    <!-- Dynamic section management will be added here -->
+                </div>
+            </section>
+
+            <!-- Photo Tab -->
+            <section role="tabpanel" id="tab-photo" aria-labelledby="tab-btn-photo" class="tab-panel" hidden>
+                <h2>Photo</h2>
+                <div class="control-group">
+                    <label for="photo-upload">Upload Photo:</label>
+                    <input type="file" id="photo-upload" name="photo-upload" accept="image/jpeg,image/png,image/webp">
+                    <p class="help-text">Max 2 MB. Formats: JPEG, PNG, WebP</p>
+                </div>
+                <div class="control-group">
+                    <label for="photo-shape">Photo Shape:</label>
+                    <select id="photo-shape" name="photo-shape">
+                        <option value="circle" selected>Circle</option>
+                        <option value="square">Square</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Print & Export Tab -->
+            <section role="tabpanel" id="tab-export" aria-labelledby="tab-btn-export" class="tab-panel" hidden>
+                <h2>Print &amp; Export</h2>
+                <div class="control-group">
+                    <button id="print-resume" class="btn-primary">Print Resume</button>
+                    <p class="help-text">Prints in A4 portrait, 0mm margins, fit-to-page</p>
+                </div>
+                <div class="control-group">
+                    <button id="export-json" class="btn-secondary">Export Configuration</button>
+                    <button id="import-json" class="btn-secondary">Import Configuration</button>
+                    <input type="file" id="import-json-input" accept=".json" hidden>
+                </div>
+            </section>
+        </div>
+    </header>
+
+    <!-- Main: A4 Preview Container -->
+    <main role="main" class="preview-container">
+        <div id="resume-preview" class="a4-page" role="document" aria-label="Resume preview">
+            <!-- Two-column layout will be rendered here -->
+            <div class="resume-content">
+                <div class="main-area">
+                    <!-- Main area sections -->
+                </div>
+                <div class="side-area">
+                    <!-- Side area sections -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Aside: Additional controls or help (optional) -->
+    <aside role="complementary" class="sidebar">
+        <!-- Reserved for future use -->
+    </aside>
+
+    <!-- Footer: Fixed Print Button -->
+    <footer role="contentinfo" class="footer-actions">
+        <button id="footer-print-btn" class="btn-print-fixed" aria-label="Print resume">
+            Print Resume
+        </button>
+    </footer>
+
+    <!-- JavaScript imports -->
+    <script src="js/dom.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/sections-manager.js"></script>
+    <script src="js/controls.js"></script>
+    <script src="js/edit-inplace.js"></script>
+</body>
+
+</html>

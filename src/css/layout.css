@@ -1,0 +1,264 @@
+/* Layout CSS - Two-column layout, side placement */
+
+/* Main page layout */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Control Panel (Header) */
+.control-panel {
+    background-color: #ffffff;
+    padding: var(--spacing-md);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.control-panel>h1 {
+    margin-bottom: var(--spacing-md);
+    font-size: 1.5rem;
+}
+
+/* Preview Container (Main) */
+.preview-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: var(--spacing-xl);
+    overflow: auto;
+}
+
+/* A4 Page */
+.a4-page {
+    width: var(--a4-width);
+    min-height: var(--a4-height);
+    background-color: #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    padding: var(--spacing-lg);
+    position: relative;
+}
+
+/* Resume Content - Two-column layout */
+.resume-content {
+    display: flex;
+    gap: var(--spacing-md);
+    min-height: 100%;
+}
+
+/* Main Area */
+.main-area {
+    flex: 0 0 var(--main-width);
+    background-color: var(--background-main);
+    color: var(--text-main);
+    padding: var(--spacing-md);
+    position: relative;
+}
+
+/* Side Area */
+.side-area {
+    flex: 0 0 var(--side-width);
+    background-color: var(--background-side);
+    color: var(--text-side);
+    padding: var(--spacing-md);
+    position: relative;
+}
+
+/* Side area separator */
+.main-area::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: var(--separator-color);
+    border-right: 1px var(--separator-style) var(--separator-color);
+}
+
+/* Side placement: right (default) */
+.resume-content {
+    flex-direction: row;
+}
+
+.main-area::after {
+    right: calc(-1 * var(--spacing-md) / 2);
+}
+
+/* Side placement: left */
+.resume-content.side-left {
+    flex-direction: row-reverse;
+}
+
+.resume-content.side-left .main-area::after {
+    left: calc(-1 * var(--spacing-md) / 2);
+    right: auto;
+}
+
+/* Sidebar (Aside) */
+.sidebar {
+    display: none;
+    /* Hidden for now, reserved for future use */
+}
+
+/* Footer Actions */
+.footer-actions {
+    position: fixed;
+    bottom: var(--spacing-lg);
+    right: var(--spacing-lg);
+    z-index: 99;
+}
+
+/* Section Spacing */
+section[role="region"] {
+    margin-bottom: var(--spacing-lg);
+}
+
+section[role="region"]:last-child {
+    margin-bottom: 0;
+}
+
+/* Section Headings */
+.section-heading {
+    font-size: calc(var(--body-size) * 1.2);
+    color: var(--text-headings);
+    margin-bottom: var(--spacing-sm);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 2px solid currentColor;
+}
+
+/* Section-specific styles */
+.section-title {
+    text-align: center;
+    border-bottom: none;
+}
+
+.section-title .section-name {
+    font-size: var(--title-size);
+    margin-bottom: var(--spacing-xs);
+}
+
+.section-title .section-title {
+    font-size: calc(var(--title-size) * 0.6);
+    color: var(--text-main);
+    font-weight: normal;
+}
+
+/* Experience and Education Items */
+.experience-item,
+.education-item,
+.certification-item,
+.publication-item {
+    margin-bottom: var(--spacing-md);
+}
+
+.experience-item:last-child,
+.education-item:last-child,
+.certification-item:last-child,
+.publication-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Contact List */
+.contact-list {
+    list-style: none;
+    margin-left: 0;
+}
+
+.contact-list li {
+    margin-bottom: var(--spacing-xs);
+}
+
+.contact-label {
+    font-weight: 600;
+    display: inline-block;
+    min-width: 80px;
+}
+
+/* Skills */
+.skills-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.skills-group:last-child {
+    margin-bottom: 0;
+}
+
+.skills-group-title {
+    font-size: calc(var(--body-size) * 1.1);
+    margin-bottom: var(--spacing-xs);
+}
+
+.skills-list {
+    list-style: none;
+    margin-left: 0;
+}
+
+/* Photo Section */
+.section-photo {
+    text-align: center;
+}
+
+.photo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-photo {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.profile-photo.circle {
+    border-radius: 50%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.profile-photo.square {
+    border-radius: 8px;
+}
+
+/* Transition animations */
+.resume-content.transitioning {
+    transition: all 0.3s ease;
+}
+
+/* Highlight animation */
+@keyframes highlight {
+
+    0%,
+    100% {
+        background-color: transparent;
+    }
+
+    50% {
+        background-color: rgba(0, 102, 204, 0.1);
+    }
+}
+
+.section.highlight {
+    animation: highlight 1s ease;
+}
+
+/* Responsive considerations (out of scope for mobile, but basic tablet support) */
+@media screen and (max-width: 1024px) {
+    .preview-container {
+        padding: var(--spacing-md);
+    }
+
+    .a4-page {
+        transform: scale(0.85);
+        transform-origin: top center;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .a4-page {
+        transform: scale(0.7);
+    }
+}

@@ -1,0 +1,153 @@
+/* Base CSS - Reset, Typography, Variables */
+
+/* CSS Variables */
+:root {
+    /* Typography */
+    --font-family: Arial, sans-serif;
+    --title-size: 24px;
+    --body-size: 14px;
+
+    /* Colors */
+    --text-main: #333333;
+    --text-headings: #000000;
+    --text-side: #555555;
+    --background-main: #ffffff;
+    --background-side: #f5f5f5;
+
+    /* Layout */
+    --main-width: 70%;
+    --side-width: 30%;
+    --separator-style: solid;
+    --separator-color: #cccccc;
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* A4 dimensions at 96 DPI */
+    --a4-width: 793px;
+    --a4-height: 1122px;
+}
+
+/* CSS Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--body-size);
+    color: var(--text-main);
+    background-color: #e5e5e5;
+    min-height: 100vh;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 600;
+    color: var(--text-headings);
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: var(--title-size);
+}
+
+h2 {
+    font-size: calc(var(--title-size) * 0.75);
+}
+
+h3 {
+    font-size: calc(var(--title-size) * 0.6);
+}
+
+p {
+    margin-bottom: var(--spacing-sm);
+}
+
+ul,
+ol {
+    margin-left: var(--spacing-lg);
+    margin-bottom: var(--spacing-sm);
+}
+
+/* Links */
+a {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+a:focus {
+    outline: 2px solid #0066cc;
+    outline-offset: 2px;
+}
+
+/* Images */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Buttons base styles */
+button {
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+/* Input base styles */
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+/* Focus states for accessibility */
+*:focus-visible {
+    outline: 2px solid #0066cc;
+    outline-offset: 2px;
+}
+
+/* Screen reader only text */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Help text */
+.help-text {
+    font-size: 0.875rem;
+    color: #666666;
+    margin-top: var(--spacing-xs);
+}

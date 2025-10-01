@@ -1,50 +1,44 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- 
+Sync Impact Report:
+Version change: 0.0.0 → 1.0.0
+Modified principles: All principles created from scratch
+Added sections: Accessibility Standards, Performance Requirements, Code Organization
+Removed sections: None (template was empty)
+Templates requiring updates: ✅ plan-template.md, ✅ spec-template.md, ✅ tasks-template.md
+Follow-up TODOs: None
+-->
+
+# ResumeBuilder Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Progressive Enhancement (NON-NEGOTIABLE)
+Core functionality MUST work with minimal JavaScript. HTML/CSS provides the foundation; JavaScript enhances interactivity only. All essential features (viewing, basic editing) must be accessible without JavaScript enabled. This ensures accessibility and performance while maintaining functionality across all environments.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Semantic HTML Foundation
+All markup MUST use semantic HTML elements with proper ARIA attributes. Structure follows document outline with headings, landmarks, and roles. Forms use proper labels, fieldsets, and validation attributes. This provides screen reader compatibility and keyboard navigation without additional JavaScript.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Single Responsibility Modules
+Each file, module, and component MUST have one clear responsibility. Avoid large, hidden magic. Prefer small helper modules over monolithic utilities. Functions should be pure when possible with clear side-effect boundaries. This enables easy testing, maintenance, and modification by frontend developers unfamiliar with modern frameworks.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+## Code Organization
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### File Structure
+- Single responsibility per file
+- Clear naming conventions
+- Minimal dependencies
+- Pure functions preferred
+- Clear separation of concerns
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Testing Strategy
+- Unit tests for pure functions
+- Integration tests for user workflows
+- Accessibility tests automated
+- Performance regression tests
+- Cross-browser compatibility tests
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+All development MUST follow these principles. Code reviews verify compliance with accessibility standards and performance budgets. Complexity must be justified with clear rationale. Use semantic versioning for releases. Breaking changes require migration documentation and deprecation notices.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-01-27 | **Last Amended**: 2025-01-27

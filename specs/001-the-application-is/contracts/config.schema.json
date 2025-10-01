@@ -1,0 +1,190 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "ResumeBuilderConfig",
+    "type": "object",
+    "required": [
+        "layout",
+        "typography",
+        "colors",
+        "sections",
+        "print"
+    ],
+    "properties": {
+        "layout": {
+            "type": "object",
+            "required": [
+                "mainWidthPct",
+                "sideWidthPct",
+                "sidePlacement",
+                "separator"
+            ],
+            "properties": {
+                "mainWidthPct": {
+                    "type": "integer",
+                    "minimum": 60,
+                    "maximum": 80
+                },
+                "sideWidthPct": {
+                    "type": "integer",
+                    "minimum": 20,
+                    "maximum": 40
+                },
+                "sidePlacement": {
+                    "type": "string",
+                    "enum": [
+                        "left",
+                        "right"
+                    ]
+                },
+                "separator": {
+                    "type": "object",
+                    "required": [
+                        "style",
+                        "color"
+                    ],
+                    "properties": {
+                        "style": {
+                            "type": "string",
+                            "enum": [
+                                "solid",
+                                "dashed"
+                            ]
+                        },
+                        "color": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "backgroundMain": {
+                    "type": "string"
+                },
+                "backgroundSide": {
+                    "type": "string"
+                }
+            }
+        },
+        "typography": {
+            "type": "object",
+            "required": [
+                "fontFamily",
+                "titleSize",
+                "bodySize"
+            ],
+            "properties": {
+                "fontFamily": {
+                    "type": "string"
+                },
+                "titleSize": {
+                    "type": "integer",
+                    "minimum": 10,
+                    "maximum": 48
+                },
+                "bodySize": {
+                    "type": "integer",
+                    "minimum": 8,
+                    "maximum": 32
+                }
+            }
+        },
+        "colors": {
+            "type": "object",
+            "required": [
+                "textMain",
+                "textHeadings",
+                "textSide"
+            ],
+            "properties": {
+                "textMain": {
+                    "type": "string"
+                },
+                "textHeadings": {
+                    "type": "string"
+                },
+                "textSide": {
+                    "type": "string"
+                }
+            }
+        },
+        "sections": {
+            "type": "object",
+            "properties": {
+                "main": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "side": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "enabledOptional": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "print": {
+            "type": "object",
+            "required": [
+                "page",
+                "margins",
+                "scaling"
+            ],
+            "properties": {
+                "page": {
+                    "type": "string",
+                    "enum": [
+                        "A4-portrait"
+                    ]
+                },
+                "margins": {
+                    "type": "integer",
+                    "enum": [
+                        0
+                    ]
+                },
+                "scaling": {
+                    "type": "string",
+                    "enum": [
+                        "fit-to-page"
+                    ]
+                }
+            }
+        }
+    },
+    "allOf": [
+        {
+            "properties": {
+                "layout": {
+                    "properties": {
+                        "mainWidthPct": {
+                            "type": "integer"
+                        },
+                        "sideWidthPct": {
+                            "type": "integer"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "properties": {
+                "layout": {
+                    "properties": {
+                        "mainWidthPct": {
+                            "const": {
+                                "$data": "1/layout/sideWidthPct",
+                                "errorMessage": "main + side must equal 100"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ]
+}
